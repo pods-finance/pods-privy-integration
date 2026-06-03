@@ -1,25 +1,25 @@
 /**
- * Executes Deframe strategy bytecode as EVM (smart wallet) or SVM (Solana) transactions.
+ * Executes Pods strategy bytecode as EVM (smart wallet) or SVM (Solana) transactions.
  */
 
 import type { ConnectedStandardSolanaWallet } from '@privy-io/react-auth/solana'
 import { Transaction, VersionedTransaction } from '@solana/web3.js'
 
-export interface DeframeEvmBytecode {
+export interface PodsEvmBytecode {
   to: string
   value: string
   data: string
   chainId: string
 }
 
-export interface DeframeBytecodeResponse {
+export interface PodsBytecodeResponse {
   feeCharged: string
   metadata: {
     isCrossChain: boolean
     isSameChainSwap: boolean
     crossChainQuoteId: string
   }
-  bytecode: DeframeEvmBytecode[]
+  bytecode: PodsEvmBytecode[]
   /** Solana: base64-encoded serialized transaction (optional) */
   transaction?: string
 }
@@ -55,7 +55,7 @@ function normalizeBase64(str: string): string {
  * format is handled only as fallback; passing wrong parser causes signature verify failures on-chain.
  */
 function extractSolanaTransaction(
-  resp: DeframeBytecodeResponse
+  resp: PodsBytecodeResponse
 ): Uint8Array | null {
   const raw = resp.transaction
 
@@ -77,7 +77,7 @@ function extractSolanaTransaction(
 }
 
 export async function executeEvmBytecode(
-  resp: DeframeBytecodeResponse,
+  resp: PodsBytecodeResponse,
   deps: EvmExecutorDeps
 ): Promise<unknown> {
   const { getClientForChain } = deps
@@ -100,7 +100,7 @@ export async function executeEvmBytecode(
 }
 
 export async function executeSolanaBytecode(
-  resp: DeframeBytecodeResponse,
+  resp: PodsBytecodeResponse,
   deps: SolanaExecutorDeps
 ): Promise<{ signature: Uint8Array }> {
   const { signAndSendTransaction, solanaWallet } = deps
@@ -111,7 +111,7 @@ export async function executeSolanaBytecode(
   const transaction = extractSolanaTransaction(resp)
   if (!transaction) {
     throw new Error(
-      'Could not extract Solana transaction from bytecode response. The Deframe API may return a different format for Solana strategies.'
+      'Could not extract Solana transaction from bytecode response. The Pods API may return a different format for Solana strategies.'
     )
   }
 
@@ -125,7 +125,7 @@ export async function executeSolanaBytecode(
 }
 
 export async function executeStrategyTx(
-  resp: DeframeBytecodeResponse,
+  resp: PodsBytecodeResponse,
   walletEnvironment: WalletEnvironment,
   evmDeps: EvmExecutorDeps,
   solanaDeps: SolanaExecutorDeps

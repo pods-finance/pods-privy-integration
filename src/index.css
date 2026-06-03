@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-.deframe-host-shell {
+.pods-host-shell {
   width: min(1180px, 100%);
   max-width: 100%;
   margin: 0 auto;
@@ -10,7 +10,7 @@
   gap: 16px;
 }
 
-.deframe-host-header {
+.pods-host-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,13 +20,13 @@
   font-weight: 600;
 }
 
-.deframe-host-actions {
+.pods-host-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.deframe-host-actions button {
+.pods-host-actions button {
   border: 1px solid #1e293b;
   border-radius: 10px;
   padding: 6px 12px;
@@ -35,7 +35,7 @@
   background: rgba(15, 23, 42, 0.6);
 }
 
-.deframe-host-warning {
+.pods-host-warning {
   border: 1px solid #7f1d1d;
   background: rgba(127, 29, 29, 0.2);
   color: #fecaca;
@@ -43,21 +43,21 @@
   border-radius: 12px;
 }
 
-.deframe-widget-card {
+.pods-widget-card {
   width: min(760px, 100%);
   max-width: 100%;
   margin: 0 auto;
   overflow-x: hidden;
 }
 
-.deframe-widget-card > * {
+.pods-widget-card > * {
   width: min(760px, 100%);
   max-width: 100%;
   min-width: 0;
 }
 
-.deframe-log-card,
-.deframe-state-card {
+.pods-log-card,
+.pods-state-card {
   border: 1px solid #1e293b;
   border-radius: 12px;
   padding: 12px;

@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { useSmartWallets } from '@privy-io/react-auth/smart-wallets'
 import { useSignAndSendTransaction, useWallets } from '@privy-io/react-auth/solana'
 import {
-  type DeframeBytecodeResponse,
+  type PodsBytecodeResponse,
   executeEvmBytecode,
   executeSolanaBytecode,
 } from '../Strategies/executeStrategyTx'
 
-const SWAP_API_BASE = import.meta.env.VITE_APP_DEFRAME_API_URL || 'http://localhost:4001'
-const SWAP_API_KEY = import.meta.env.VITE_APP_DEFRAME_API_KEY || ''
+const SWAP_API_BASE = import.meta.env.VITE_APP_PODS_API_URL || 'http://localhost:4001'
+const SWAP_API_KEY = import.meta.env.VITE_APP_PODS_API_KEY || ''
 
 export interface SwapQuote {
   quoteId: string
@@ -62,7 +62,7 @@ interface SolanaSwapBytecodeResponse {
   }
 }
 
-function toDeframeBytecodeResponse(resp: SwapBytecodeResponse): DeframeBytecodeResponse {
+function toPodsBytecodeResponse(resp: SwapBytecodeResponse): PodsBytecodeResponse {
   return {
     feeCharged: '0',
     metadata: { isCrossChain: true, isSameChainSwap: false, crossChainQuoteId: '' },
@@ -217,7 +217,7 @@ export function useSwap(originAddress?: string) {
           throw new Error('Swap SVM response missing transactionData.rawTransaction')
         }
 
-        const solanaResp: DeframeBytecodeResponse = {
+        const solanaResp: PodsBytecodeResponse = {
           feeCharged: '0',
           metadata: {
             isCrossChain: false,
@@ -243,9 +243,9 @@ export function useSwap(originAddress?: string) {
         setTxHash(toHex(result.signature))
       } else {
         const bytecodeResp = payload as SwapBytecodeResponse
-        const deframeResp = toDeframeBytecodeResponse(bytecodeResp)
+        const podsResp = toPodsBytecodeResponse(bytecodeResp)
 
-        const tx = await executeEvmBytecode(deframeResp, {
+        const tx = await executeEvmBytecode(podsResp, {
           getClientForChain: (p) => smartWallets.getClientForChain(p),
         })
 

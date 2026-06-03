@@ -3,7 +3,7 @@ import { useSmartWallets } from '@privy-io/react-auth/smart-wallets'
 import { useSignAndSendTransaction, useWallets } from '@privy-io/react-auth/solana'
 import type { WalletEnvironment } from '../Wallets/useWallets'
 import {
-  type DeframeBytecodeResponse,
+  type PodsBytecodeResponse,
   executeStrategyTx,
 } from './executeStrategyTx'
 import type { Strategy as StrategyModel } from './useStrategies'
@@ -16,16 +16,16 @@ interface Params {
   walletEnvironment?: WalletEnvironment
 }
 
-interface DeframeTokenAmount {
+interface PodsTokenAmount {
   value: string
   decimals: number
   humanized: string
   symbol: string
 }
 
-interface DeframeHistoricItem {
+interface PodsHistoricItem {
   payload: {
-    amount: DeframeTokenAmount
+    amount: PodsTokenAmount
     amountBeforeFees: string
     fromAddress: string
     transactionHash: string
@@ -41,19 +41,19 @@ interface DeframeHistoricItem {
   wallet: string
 }
 
-interface DeframeSpotPosition {
-  currentPosition: DeframeTokenAmount
+interface PodsSpotPosition {
+  currentPosition: PodsTokenAmount
   underlyingBalanceUSD: number
   inceptionApy: number
   avgApy: number
   apy: number
-  profit: DeframeTokenAmount
-  principal: DeframeTokenAmount
+  profit: PodsTokenAmount
+  principal: PodsTokenAmount
 }
 
-interface DeframeStrategyDetailsResponse {
-  historic: DeframeHistoricItem[]
-  spotPosition: DeframeSpotPosition
+interface PodsStrategyDetailsResponse {
+  historic: PodsHistoricItem[]
+  spotPosition: PodsSpotPosition
   strategy: StrategyModel
 }
 
@@ -65,7 +65,7 @@ export function useStrategy({
   walletEnvironment = 'EVM',
 }: Params) {
   const options = Array.isArray(strategy.availableActions) ? strategy.availableActions : []
-  const [details, setDetails] = useState<DeframeStrategyDetailsResponse | null>(null)
+  const [details, setDetails] = useState<PodsStrategyDetailsResponse | null>(null)
   const [detailsLoading, setDetailsLoading] = useState(false)
   const isFetched = useRef(false)
   const smartWallets = useSmartWallets()
@@ -82,7 +82,7 @@ export function useStrategy({
   const [toChainId, setToChainId] = useState('')
   const [destinationAddress, setDestinationAddress] = useState('')
   const [reserveAddress, setReserveAddress] = useState('')
-  const [bytecodes, setBytecodes] = useState<DeframeBytecodeResponse | null>(null)
+  const [bytecodes, setBytecodes] = useState<PodsBytecodeResponse | null>(null)
   const [bytecodesLoading, setBytecodesLoading] = useState(false)
   const [bytecodesError, setBytecodesError] = useState<string | null>(null)
 
@@ -91,7 +91,7 @@ export function useStrategy({
     try {
       setDetailsLoading(true)
       const next = await fetchStrategyDetails(strategy.id, walletAddress)
-      setDetails(next as DeframeStrategyDetailsResponse | null)
+      setDetails(next as PodsStrategyDetailsResponse | null)
     } finally {
       setDetailsLoading(false)
     }
@@ -121,11 +121,11 @@ export function useStrategy({
       setBytecodesLoading(true)
       setBytecodesError(null)
 
-      const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL
-      const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY
+      const baseUrl = import.meta.env.VITE_APP_PODS_API_URL
+      const apiKey = import.meta.env.VITE_APP_PODS_API_KEY
 
       if (!baseUrl || !apiKey) {
-        throw new Error('Missing VITE_APP_DEFRAME_API_URL or VITE_APP_DEFRAME_API_KEY')
+        throw new Error('Missing VITE_APP_PODS_API_URL or VITE_APP_PODS_API_KEY')
       }
       if (!walletAddress) {
         throw new Error('Missing wallet address')
@@ -170,10 +170,10 @@ export function useStrategy({
         const body = await res.text().catch(() => {
           return ''
         })
-        throw new Error(`Deframe /bytecode failed (${String(res.status)}). ${body}`.trim())
+        throw new Error(`Pods /bytecode failed (${String(res.status)}). ${body}`.trim())
       }
 
-      const bytecodeResponse = (await res.json()) as DeframeBytecodeResponse
+      const bytecodeResponse = (await res.json()) as PodsBytecodeResponse
       setBytecodes(bytecodeResponse)
 
       const tx = await executeStrategyTx(

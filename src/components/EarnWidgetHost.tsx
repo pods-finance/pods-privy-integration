@@ -3,7 +3,7 @@ import {
   DeframeProvider,
   EarnWidget,
   type TxUpdateEvent,
-} from 'deframe-sdk'
+} from 'pods-sdk'
 import {
   getEmbeddedConnectedWallet,
   useCreateWallet,
@@ -33,9 +33,9 @@ type ProcessBytecode = (
   ctx: { updateTxStatus: (event: TxUpdateEvent) => void }
 ) => Promise<void>
 
-interface DeframeConfig {
-  DEFRAME_API_URL?: string
-  DEFRAME_API_KEY?: string
+interface PodsConfig {
+  PODS_API_URL?: string
+  PODS_API_KEY?: string
   walletAddress?: string
   userId?: string
   globalCurrency: 'USD'
@@ -65,15 +65,15 @@ interface Eip1193Provider {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>
 }
 
-interface DeframeSmartWalletClient {
+interface PodsSmartWalletClient {
   sendTransaction: (input: { calls: { to: string; data: string; value?: bigint }[] }) => Promise<string>
 }
 
 interface SmartWalletData {
-  client?: { account?: { address?: string } } & DeframeSmartWalletClient
+  client?: { account?: { address?: string } } & PodsSmartWalletClient
   getClientForChain?: (
     input: { id: number }
-  ) => DeframeSmartWalletClient | Promise<DeframeSmartWalletClient | null | undefined> | null | undefined
+  ) => PodsSmartWalletClient | Promise<PodsSmartWalletClient | null | undefined> | null | undefined
 }
 
 interface ActiveWalletShape {
@@ -432,10 +432,10 @@ const EarnWidgetHost = () => {
     ]
   )
 
-  const config = useMemo<DeframeConfig>(
+  const config = useMemo<PodsConfig>(
     () => ({
-      DEFRAME_API_URL: import.meta.env.VITE_APP_DEFRAME_API_URL,
-      DEFRAME_API_KEY: import.meta.env.VITE_APP_DEFRAME_API_KEY,
+      PODS_API_URL: import.meta.env.VITE_APP_PODS_API_URL,
+      PODS_API_KEY: import.meta.env.VITE_APP_PODS_API_KEY,
       walletAddress: smartWalletAddress,
       userId: user?.id,
       globalCurrency: 'USD' as const,
@@ -449,7 +449,7 @@ const EarnWidgetHost = () => {
     [smartWalletAddress, user?.id]
   )
 
-  const missingConfig = !config.DEFRAME_API_URL || !config.DEFRAME_API_KEY
+  const missingConfig = !config.PODS_API_URL || !config.PODS_API_KEY
 
   const handleLogout = () => {
     void logout()
@@ -464,10 +464,10 @@ const EarnWidgetHost = () => {
   }
 
   return (
-    <section className="deframe-host-shell">
-      <header className="deframe-host-header">
+    <section className="pods-host-shell">
+      <header className="pods-host-header">
         <h1>EarnWidget integration</h1>
-        <div className="deframe-host-actions">
+        <div className="pods-host-actions">
           {ready ? (
             authenticated ? (
               <>
@@ -498,18 +498,18 @@ const EarnWidgetHost = () => {
       </header>
 
       {missingConfig ? (
-        <div className="deframe-host-warning">
-          Please provide VITE_APP_DEFRAME_API_URL and VITE_APP_DEFRAME_API_KEY.
+        <div className="pods-host-warning">
+          Please provide VITE_APP_PODS_API_URL and VITE_APP_PODS_API_KEY.
         </div>
       ) : null}
 
-      <section className="deframe-widget-card">
+      <section className="pods-widget-card">
         <DeframeProvider config={config} processBytecode={processBytecode}>
           <EarnWidget autoHeight onRouteChange={routeNavigate} />
         </DeframeProvider>
       </section>
 
-      <section className="deframe-log-card" aria-live="polite">
+      <section className="pods-log-card" aria-live="polite">
         {txLogs.length === 0 ? (
           <p>No tx status updates yet.</p>
         ) : (
@@ -517,7 +517,7 @@ const EarnWidgetHost = () => {
         )}
       </section>
 
-      <section className="deframe-state-card">Current route: {routeName}</section>
+      <section className="pods-state-card">Current route: {routeName}</section>
     </section>
   )
 }

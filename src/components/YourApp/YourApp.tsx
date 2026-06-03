@@ -50,7 +50,7 @@ function AppTabContent() {
 
 const YourApp = () => {
     const { ready, authenticated, user, logout } = usePrivy();
-    const [activeTab, setActiveTab] = useState<'app' | 'transfer' | 'swap' | 'deframe'>('app');
+    const [activeTab, setActiveTab] = useState<'app' | 'transfer' | 'swap' | 'pods'>('app');
     if (!ready) {
         return <div>Loading...</div>;
     }
@@ -104,14 +104,14 @@ const YourApp = () => {
                         <button
                             type="button"
                             onClick={() => {
-                                setActiveTab('deframe');
+                                setActiveTab('pods');
                             }}
-                            className={`rounded-lg px-3 py-1 text-sm font-medium ${activeTab === 'deframe'
+                            className={`rounded-lg px-3 py-1 text-sm font-medium ${activeTab === 'pods'
                                 ? 'bg-indigo-600 text-white'
                                 : 'border border-slate-800 text-slate-300 hover:text-slate-100'
                                 }`}
                         >
-                            Deframe SDK
+                            Pods SDK
                         </button>
                         <button
                             className="cursor-pointer text-sm text-slate-400 hover:text-slate-300"

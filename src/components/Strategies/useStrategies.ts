@@ -78,11 +78,11 @@ export function useStrategies(
         setLoading(true)
         setError(null)
 
-        const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL
-        const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY
+        const baseUrl = import.meta.env.VITE_APP_PODS_API_URL
+        const apiKey = import.meta.env.VITE_APP_PODS_API_KEY
 
         if (!baseUrl || !apiKey) {
-          throw new Error('Missing VITE_APP_DEFRAME_API_URL or VITE_APP_DEFRAME_API_KEY')
+          throw new Error('Missing VITE_APP_PODS_API_URL or VITE_APP_PODS_API_KEY')
         }
 
         const url = new URL('/strategies?limit=100', baseUrl).toString()
@@ -98,7 +98,7 @@ export function useStrategies(
           const body = await res.text().catch(() => {
             return ''
           })
-          throw new Error(`Deframe /strategies failed (${String(res.status)}). ${body}`.trim())
+          throw new Error(`Pods /strategies failed (${String(res.status)}). ${body}`.trim())
         }
 
         const data = (await res.json()) as unknown
@@ -124,11 +124,11 @@ export function useStrategies(
   }, [])
 
   const fetchStrategyDetails = async (strategyId: string, wallet: string): Promise<unknown> => {
-    const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL
-    const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY
+    const baseUrl = import.meta.env.VITE_APP_PODS_API_URL
+    const apiKey = import.meta.env.VITE_APP_PODS_API_KEY
 
     if (!baseUrl || !apiKey) {
-      throw new Error('Missing VITE_APP_DEFRAME_API_URL or VITE_APP_DEFRAME_API_KEY')
+      throw new Error('Missing VITE_APP_PODS_API_URL or VITE_APP_PODS_API_KEY')
     }
 
     setDetailsLoadingById((prev) => {
@@ -155,7 +155,7 @@ export function useStrategies(
         const body = await res.text().catch(() => {
           return ''
         })
-        throw new Error(`Deframe /strategies/:id failed (${String(res.status)}). ${body}`.trim())
+        throw new Error(`Pods /strategies/:id failed (${String(res.status)}). ${body}`.trim())
       }
 
       const details = (await res.json()) as unknown

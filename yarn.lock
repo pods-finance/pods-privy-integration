@@ -4419,19 +4419,6 @@ define-properties@^1.1.3, define-properties@^1.2.1:
     has-property-descriptors "^1.0.0"
     object-keys "^1.1.1"
 
-deframe-sdk@^0.1.1:
-  version "0.1.20"
-  resolved "https://registry.yarnpkg.com/deframe-sdk/-/deframe-sdk-0.1.20.tgz#c89811c31cabf5e372da6c46cdb0dc4ccd139ad5"
-  integrity sha512-eLKlnolgxUnmzu99iJOwtrULlNoWKskPTTSGRV9GUGKUQxCVAjw4Co/h0OgO2//1QAHAjW7th9uIT+mRa30Yfg==
-  dependencies:
-    "@hookform/resolvers" "^5.2.2"
-    "@sentry/browser" "^10.38.0"
-    clsx "^2.1.1"
-    framer-motion "^12.23.24"
-    react-hook-form "^7.65.0"
-    react-icons "^5.5.0"
-    zod "^4.1.12"
-
 defu@^6.1.6:
   version "6.1.7"
   resolved "https://registry.yarnpkg.com/defu/-/defu-6.1.7.tgz#72543567c8e9f97ff13ce402b6dbe09ac5ae4d23"
@@ -6321,6 +6308,19 @@ pngjs@^5.0.0:
   version "5.0.0"
   resolved "https://registry.yarnpkg.com/pngjs/-/pngjs-5.0.0.tgz#e79dd2b215767fd9c04561c01236df960bce7fbb"
   integrity sha512-40QW5YalBNfQo5yRYmiw7Yz6TKKVr3h6970B2YE+3fQpsWcrbj1PzJgxeJ19DRQjhMbKPIuMY8rFaXc8moolVw==
+
+pods-sdk@^0.2.58:
+  version "0.2.58"
+  resolved "https://registry.yarnpkg.com/pods-sdk/-/pods-sdk-0.2.58.tgz#0b1de6513f99fbc7aa9c87e88e537ff44ff584e0"
+  integrity sha512-qy6HGOCayI4vQkuE28uWbr4kCA3r400NH/cK9SDidzjJt4uweWWHb9udDkS45I2x6I8ddMSBqEeTBVspgvMU2A==
+  dependencies:
+    "@hookform/resolvers" "^5.2.2"
+    "@sentry/browser" "^10.38.0"
+    clsx "^2.1.1"
+    framer-motion "^12.23.24"
+    react-hook-form "^7.65.0"
+    react-icons "^5.5.0"
+    zod "^4.1.12"
 
 pony-cause@^2.1.10:
   version "2.1.11"

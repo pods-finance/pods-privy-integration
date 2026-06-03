@@ -1,12 +1,12 @@
-# Build SVM (Solana) Yield Strategies with Deframe & Privy
+# Build SVM (Solana) Yield Strategies with Pods & Privy
 
-Enable users to access DeFi yield strategies with a Web2-grade experience by combining Privy’s embedded wallets with Deframe’s strategy execution layer. This recipe shows how to route user funds into diversified yield strategies—spanning lending, staking, and protocol-native yields—while Deframe handles bytecode generation, protocol routing, and execution. Privy simplifies onboarding and wallet management, allowing users to earn yield across DeFi without interacting directly with contracts or managing complex transaction flows.
+Enable users to access DeFi yield strategies with a Web2-grade experience by combining Privy’s embedded wallets with Pods’s strategy execution layer. This recipe shows how to route user funds into diversified yield strategies—spanning lending, staking, and protocol-native yields—while Pods handles bytecode generation, protocol routing, and execution. Privy simplifies onboarding and wallet management, allowing users to earn yield across DeFi without interacting directly with contracts or managing complex transaction flows.
 
 ## Resources
 
-- **Deframe Docs**
-  - Official documentation for Deframe strategies.
-  - Open docs: `https://docs.deframe.io/`
+- **Pods Docs**
+  - Official documentation for Pods strategies.
+  - Open docs: `https://docs.pods.finance/`
 - **Privy Solana Wallets Docs**
   - Privy Solana Wallets are a powerful tool for helping users interact with DeFi.
   - Open docs: `https://docs.privy.io/wallets/using-wallets/solana`
@@ -19,7 +19,7 @@ Commands/selections used (as shown in the `create-vite` wizard):
 yarn create vite
 ```
 
-- **Project name**: `deframe-privy-svm-integration`
+- **Project name**: `pods-privy-svm-integration`
 - **Select a framework**: `React`
 - **Select a variant**: `TypeScript + SWC`
 - **Use rolldown-vite (Experimental)?**: `No`
@@ -28,7 +28,7 @@ yarn create vite
 Then, to run locally:
 
 ```bash
-cd deframe-privy-svm-integration
+cd pods-privy-svm-integration
 yarn dev
 ```
 
@@ -107,7 +107,7 @@ export default App
 
 ## Configure secrets
 
-This application relies on environment variables to connect to Privy and Deframe. These values are injected at build time by Vite and must be prefixed with VITE\_ to be exposed to the client.
+This application relies on environment variables to connect to Privy and Pods. These values are injected at build time by Vite and must be prefixed with VITE\_ to be exposed to the client.
 
 1. Create the .env file
 
@@ -116,8 +116,8 @@ This application relies on environment variables to connect to Privy and Deframe
    ```bash
    # .env
    VITE_APP_PRIVY_APP_ID=''
-   VITE_APP_DEFRAME_API_URL=''
-   VITE_APP_DEFRAME_API_KEY=''
+   VITE_APP_PODS_API_URL=''
+   VITE_APP_PODS_API_KEY=''
    VITE_APP_HELIUS_API_KEY=''
    ```
 
@@ -125,15 +125,15 @@ This application relies on environment variables to connect to Privy and Deframe
 
    Your Privy application identifier. You can find this value in the Privy Dashboard:
    <https://dashboard.privy.io/>
-   - `VITE_APP_DEFRAME_API_URL`
+   - `VITE_APP_PODS_API_URL`
 
-   The base API URL provided by Deframe for executing protocol interactions and strategy flows.
-   - `VITE_APP_DEFRAME_API_KEY`
+   The base API URL provided by Pods for executing protocol interactions and strategy flows.
+   - `VITE_APP_PODS_API_KEY`
 
-   Your Deframe API key, used to authenticate requests to the Deframe API.
+   Your Pods API key, used to authenticate requests to the Pods API.
 
-   Both values can be obtained from the Deframe Dashboard:
-   <https://www.deframe.io/dashboard>
+   Both values can be obtained from the Pods Dashboard:
+   <https://www.pods.finance/dashboard>
    - `VITE_APP_HELIUS_API_KEY`
 
    Used for Solana **HTTP RPC** and **WebSocket** (`rpcSubscriptions`) in `PrivyProvider` (`solana.rpcs['solana:mainnet']`). The WebSocket endpoint supports `signatureSubscribe` for confirmations. Get a key from the Helius Dashboard: <https://www.helius.dev/>
@@ -147,8 +147,8 @@ This application relies on environment variables to connect to Privy and Deframe
    /// <reference types="vite/client" />
    interface ImportMetaEnv {
      readonly VITE_APP_PRIVY_APP_ID: string;
-     readonly VITE_APP_DEFRAME_API_URL: string;
-     readonly VITE_APP_DEFRAME_API_KEY: string;
+     readonly VITE_APP_PODS_API_URL: string;
+     readonly VITE_APP_PODS_API_KEY: string;
      readonly VITE_APP_HELIUS_API_KEY: string;
    }
 
@@ -160,7 +160,7 @@ This application relies on environment variables to connect to Privy and Deframe
    This file:
    - Enables type safety when accessing environment variables
    - Prevents TypeScript errors when using import.meta.env
-   - Ensures better DX when working with Privy and Deframe configs
+   - Ensures better DX when working with Privy and Pods configs
 
 ## Install and configure Privy's SDK
 
@@ -174,7 +174,7 @@ yarn add @privy-io/react-auth@latest permissionless @solana/kit
 
 ## Authentication (required)
 
-Before creating wallets or calling Deframe endpoints that depend on a wallet address, users must be **logged in and authenticated**.
+Before creating wallets or calling Pods endpoints that depend on a wallet address, users must be **logged in and authenticated**.
 
 At a minimum, your app should provide:
 
@@ -235,12 +235,12 @@ if (
 }
 ```
 
-## Fetching strategies from Deframe's API
+## Fetching strategies from Pods's API
 
 All requests below use:
 
-- **Base URL**: `VITE_APP_DEFRAME_API_URL`
-- **Auth header**: `x-api-key: VITE_APP_DEFRAME_API_KEY`
+- **Base URL**: `VITE_APP_PODS_API_URL`
+- **Auth header**: `x-api-key: VITE_APP_PODS_API_KEY`
 
 ### 1) List strategies
 
@@ -257,8 +257,8 @@ Fetch the available strategies that the user can interact with.
 Example request:
 
 ```js
-const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL;
-const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY;
+const baseUrl = import.meta.env.VITE_APP_PODS_API_URL;
+const apiKey = import.meta.env.VITE_APP_PODS_API_KEY;
 
 const url = new URL("/strategies", baseUrl);
 url.searchParams.set("limit", "100");
@@ -300,8 +300,8 @@ Fetch historic activity and (when `wallet` is passed) the user’s **spot positi
 Example request:
 
 ```ts
-const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL;
-const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY;
+const baseUrl = import.meta.env.VITE_APP_PODS_API_URL;
+const apiKey = import.meta.env.VITE_APP_PODS_API_KEY;
 
 const strategyId = "Kamino-SOL-solana";
 const wallet = "YOUR_WALLET";
@@ -335,8 +335,8 @@ Request the transaction bytecodes needed to execute a strategy action for a wall
 Example request:
 
 ```js
-const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL;
-const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY;
+const baseUrl = import.meta.env.VITE_APP_PODS_API_URL;
+const apiKey = import.meta.env.VITE_APP_PODS_API_KEY;
 
 const strategyId = "Kamino-SOL-solana";
 const wallet = "YOUR_WALLET";
@@ -362,7 +362,7 @@ console.log(json);
 Response type (shape):
 
 ```ts
-type DeframeBytecodeResponse = {
+type PodsBytecodeResponse = {
   feeCharged: string;
   /** Solana: base64-encoded serialized transaction (optional) */
   transaction?: string;
@@ -394,7 +394,7 @@ const { signAndSendTransaction } = useSignAndSendTransaction();
 const { wallets } = useWallets();
 const solanaWallet = wallets[0]; // or pick by address
 
-// After fetching bytecode from Deframe:
+// After fetching bytecode from Pods:
 const base64 = response.transaction;
 const binary = atob(base64);
 const transaction = new Uint8Array(binary.length);
@@ -430,7 +430,7 @@ After you process or modify the instructions on your side, convert them back to 
 
 - **Method**: `POST`
 - **Path**: `/svm/convert-instructions-to-base64`
-- **Headers**: `x-api-key: import.meta.env.VITE_APP_DEFRAME_API_KEY` (or your API key env)
+- **Headers**: `x-api-key: import.meta.env.VITE_APP_PODS_API_KEY` (or your API key env)
 - **Body**:
 
 ```ts
@@ -455,4 +455,4 @@ Use this `transaction` the same way as in the previous section: decode to `Uint8
 
 Reference implementation:
 
-<https://github.com/pods-finance/deframe-privy-integration>
+<https://github.com/pods-finance/pods-privy-integration>

@@ -1,12 +1,12 @@
-# Build Yield Strategies with Deframe & Privy
+# Build Yield Strategies with Pods & Privy
 
-Enable users to access DeFi yield strategies with a Web2-grade experience by combining Privy’s embedded wallets with Deframe’s strategy execution layer. This recipe shows how to route user funds into diversified yield strategies—spanning lending, staking, and protocol-native yields—while Deframe handles bytecode generation, protocol routing, and execution. Privy simplifies onboarding and wallet management, allowing users to earn yield across DeFi without interacting directly with contracts or managing complex transaction flows.
+Enable users to access DeFi yield strategies with a Web2-grade experience by combining Privy’s embedded wallets with Pods’s strategy execution layer. This recipe shows how to route user funds into diversified yield strategies—spanning lending, staking, and protocol-native yields—while Pods handles bytecode generation, protocol routing, and execution. Privy simplifies onboarding and wallet management, allowing users to earn yield across DeFi without interacting directly with contracts or managing complex transaction flows.
 
 ## Resources
 
-- **Deframe Docs**
-  - Official documentation for Deframe strategies.
-  - Open docs: `https://docs.deframe.io/`
+- **Pods Docs**
+  - Official documentation for Pods strategies.
+  - Open docs: `https://docs.pods.finance/`
 - **Privy Wallets**
   - Privy Wallets are a powerful tool for helping users interact with DeFi.
   - Open docs: `https://docs.privy.io/wallets`
@@ -19,7 +19,7 @@ Commands/selections used (as shown in the `create-vite` wizard):
 yarn create vite
 ```
 
-- **Project name**: `deframe-privy-integration`
+- **Project name**: `pods-privy-integration`
 - **Select a framework**: `React`
 - **Select a variant**: `TypeScript + SWC`
 - **Use rolldown-vite (Experimental)?**: `No`
@@ -28,7 +28,7 @@ yarn create vite
 Then, to run locally:
 
 ```bash
-cd deframe-privy-integration
+cd pods-privy-integration
 yarn dev
 ```
 
@@ -101,7 +101,7 @@ export default App
 
 ## Configure secrets
 
-This application relies on environment variables to connect to Privy and Deframe. These values are injected at build time by Vite and must be prefixed with VITE\_ to be exposed to the client.
+This application relies on environment variables to connect to Privy and Pods. These values are injected at build time by Vite and must be prefixed with VITE\_ to be exposed to the client.
 
 1. Create the .env file
 
@@ -110,23 +110,23 @@ This application relies on environment variables to connect to Privy and Deframe
    ```bash
    # .env
    VITE_APP_PRIVY_APP_ID=''
-   VITE_APP_DEFRAME_API_URL=''
-   VITE_APP_DEFRAME_API_KEY=''
+   VITE_APP_PODS_API_URL=''
+   VITE_APP_PODS_API_KEY=''
    ```
 
    - `VITE_APP_PRIVY_APP_ID`
 
    Your Privy application identifier. You can find this value in the Privy Dashboard:
    <https://dashboard.privy.io/>
-   - `VITE_APP_DEFRAME_API_URL`
+   - `VITE_APP_PODS_API_URL`
 
-   The base API URL provided by Deframe for executing protocol interactions and strategy flows.
-   - `VITE_APP_DEFRAME_API_KEY`
+   The base API URL provided by Pods for executing protocol interactions and strategy flows.
+   - `VITE_APP_PODS_API_KEY`
 
-   Your Deframe API key, used to authenticate requests to the Deframe API.
+   Your Pods API key, used to authenticate requests to the Pods API.
 
-   Both values can be obtained from the Deframe Dashboard:
-   <https://www.deframe.io/dashboard>
+   Both values can be obtained from the Pods Dashboard:
+   <https://www.pods.finance/dashboard>
 
 2. Add TypeScript support for environment variables
 
@@ -137,8 +137,8 @@ This application relies on environment variables to connect to Privy and Deframe
    /// <reference types="vite/client" />
    interface ImportMetaEnv {
      readonly VITE_APP_PRIVY_APP_ID: string;
-     readonly VITE_APP_DEFRAME_API_URL: string;
-     readonly VITE_APP_DEFRAME_API_KEY: string;
+     readonly VITE_APP_PODS_API_URL: string;
+     readonly VITE_APP_PODS_API_KEY: string;
    }
 
    interface ImportMeta {
@@ -149,7 +149,7 @@ This application relies on environment variables to connect to Privy and Deframe
    This file:
    - Enables type safety when accessing environment variables
    - Prevents TypeScript errors when using import.meta.env
-   - Ensures better DX when working with Privy and Deframe configs
+   - Ensures better DX when working with Privy and Pods configs
 
 ## Install and configure Privy's SDK
 
@@ -171,7 +171,7 @@ To make the UX feel “Web2 smooth” (no wallet popups, no manual gas managemen
 
 ## Authentication (required)
 
-Before creating wallets or calling Deframe endpoints that depend on a wallet address, users must be **logged in and authenticated**.
+Before creating wallets or calling Pods endpoints that depend on a wallet address, users must be **logged in and authenticated**.
 
 At a minimum, your app should provide:
 
@@ -246,7 +246,7 @@ const smartWalletAddress = client?.account.address;
 > Warning
 >
 > Smart wallets are typically **counterfactual**: you may have an address even if the contract is **not deployed yet** on a given chain.  
-> Before you call Deframe endpoints that depend on a **smart wallet on a specific network**, make sure the smart wallet is **deployed on that target chain**.
+> Before you call Pods endpoints that depend on a **smart wallet on a specific network**, make sure the smart wallet is **deployed on that target chain**.
 >
 > **How to verify deployment**: query the chain for contract bytecode (if the result is `0x`, it is not deployed).
 >
@@ -291,14 +291,14 @@ await chainClient.sendTransaction({
 });
 ```
 
-#### Note: We'll use the Smart Wallet address to request bytecodes from Deframe's API
+#### Note: We'll use the Smart Wallet address to request bytecodes from Pods's API
 
-## Fetching strategies from Deframe's API
+## Fetching strategies from Pods's API
 
 All requests below use:
 
-- **Base URL**: `VITE_APP_DEFRAME_API_URL`
-- **Auth header**: `x-api-key: VITE_APP_DEFRAME_API_KEY`
+- **Base URL**: `VITE_APP_PODS_API_URL`
+- **Auth header**: `x-api-key: VITE_APP_PODS_API_KEY`
 
 ### 1) List strategies
 
@@ -313,8 +313,8 @@ Fetch the available strategies that the user can interact with.
 Example request:
 
 ```js
-const baseUrl = import.meta.env.DEFRAME_API_URL;
-const apiKey = import.meta.env.DEFRAME_API_KEY;
+const baseUrl = import.meta.env.PODS_API_URL;
+const apiKey = import.meta.env.PODS_API_KEY;
 
 const url = new URL("/strategies", baseUrl);
 url.searchParams.set("limit", "100");
@@ -358,8 +358,8 @@ Fetch specific information for a given strategy, as apy (protocol UI apy), avgAp
 Example request:
 
 ```ts
-const baseUrl = import.meta.env.DEFRAME_API_URL;
-const apiKey = import.meta.env.DEFRAME_API_KEY;
+const baseUrl = import.meta.env.PODS_API_URL;
+const apiKey = import.meta.env.PODS_API_KEY;
 
 const strategyId = "Aave-USDT-polygon";
 const wallet = "0xYOUR_WALLET";
@@ -392,8 +392,8 @@ Request the transaction bytecodes needed to execute a strategy action for a wall
 Example request:
 
 ```js
-const baseUrl = import.meta.env.DEFRAME_API_URL;
-const apiKey = import.meta.env.DEFRAME_API_KEY;
+const baseUrl = import.meta.env.PODS_API_URL;
+const apiKey = import.meta.env.PODS_API_KEY;
 
 const strategyId = "Aave-USDT-polygon";
 const action = "lend";
@@ -419,7 +419,7 @@ console.log(json);
 Response type (shape):
 
 ```ts
-type DeframeBytecodeResponse = {
+type PodsBytecodeResponse = {
   feeCharged: string;
   metadata: {
     isCrossChain: boolean;
@@ -459,7 +459,7 @@ import { useSmartWallets } from "@privy-io/react-auth/smart-wallets";
 
 const { getClientForChain } = useSmartWallets();
 
-async function executeDeframeBytecodes(resp: DeframeBytecodeResponse) {
+async function executePodsBytecodes(resp: PodsBytecodeResponse) {
   const first = resp.bytecode[0];
   if (!first) throw new Error("Empty bytecode array");
 
@@ -485,24 +485,24 @@ Notes:
 - The SDK may return a transaction hash or an object depending on the configured client—log it and optionally wait for confirmations.
 - If you are using a paymaster, ensure it has enough credit/balance; execution consumes gas.
 
-## Deframe SDK (EarnWidget) integration
+## Pods SDK (EarnWidget) integration
 
-You can use the Deframe SDK to quickly integrate advanced onchain features into your app, reducing your feature launch times with our API.
+You can use the Pods SDK to quickly integrate advanced onchain features into your app, reducing your feature launch times with our API.
 
-### 1) Install Deframe SDK dependencies
+### 1) Install Pods SDK dependencies
 
 If not already installed, add:
 
 ```bash
-yarn add deframe-sdk @deframe-sdk/components
+yarn add pods-sdk @pods-sdk/components
 ```
 
 ### 2) Ensure required env vars are set
 
 ```bash
 # .env
-VITE_APP_DEFRAME_API_URL=''
-VITE_APP_DEFRAME_API_KEY=''
+VITE_APP_PODS_API_URL=''
+VITE_APP_PODS_API_KEY=''
 VITE_APP_PRIVY_APP_ID=''
 ```
 
@@ -511,12 +511,12 @@ VITE_APP_PRIVY_APP_ID=''
 #### a) Provider + widget
 
 ```tsx
-<DeframeProvider config={config} processBytecode={processBytecode}>
+<PodsProvider config={config} processBytecode={processBytecode}>
   <EarnWidget autoHeight onRouteChange={routeNavigate} />
-</DeframeProvider>
+</PodsProvider>
 ```
 
-- **`DeframeProvider`**: supplies SDK config + transaction handling.
+- **`PodsProvider`**: supplies SDK config + transaction handling.
 - **`EarnWidget`** props used here:
   - `autoHeight`: make the widget resize to content.
   - `onRouteChange`: receives route slugs; map them to labels if you want to show state.
@@ -525,8 +525,8 @@ VITE_APP_PRIVY_APP_ID=''
 
 The config object must include:
 
-- `DEFRAME_API_URL`: base API URL (from `.env`).
-- `DEFRAME_API_KEY`: API key (from `.env`).
+- `PODS_API_URL`: base API URL (from `.env`).
+- `PODS_API_KEY`: API key (from `.env`).
 - `walletAddress`: smart wallet address for the current user session, provided by Privy
 - `userId`: optional, for telemetry and user mapping, provided by Privy
 - `globalCurrency`: e.g. `'USD'`.
@@ -537,8 +537,8 @@ The config object must include:
 ```ts
 const config = useMemo(
   () => ({
-    DEFRAME_API_URL: import.meta.env.VITE_APP_DEFRAME_API_URL,
-    DEFRAME_API_KEY: import.meta.env.VITE_APP_DEFRAME_API_KEY,
+    PODS_API_URL: import.meta.env.VITE_APP_PODS_API_URL,
+    PODS_API_KEY: import.meta.env.VITE_APP_PODS_API_KEY,
     walletAddress: smartWalletAddress,
     userId: user?.id,
     globalCurrency: "USD" as const,
@@ -552,13 +552,13 @@ const config = useMemo(
 
 #### c) `processBytecode` (required for Privy smart wallets)
 
-Deframe returns bytecode calls that must be executed with the current smart wallet. The `processBytecode` handler:
+Pods returns bytecode calls that must be executed with the current smart wallet. The `processBytecode` handler:
 
 - Validates user/auth state (`ready`, `authenticated`, wallet type).
 - Groups transactions by chain.
 - Switches chains when needed.
 - Uses `getClientForChain` or `smartWalletClient` to send transactions.
-- Emits Deframe `TxUpdateEvent` statuses (`HOST_ACK`, `SIGNATURE_PROMPTED`, `TX_SUBMITTED`, `TX_CONFIRMED`, `TX_FINALIZED`, errors).
+- Emits Pods `TxUpdateEvent` statuses (`HOST_ACK`, `SIGNATURE_PROMPTED`, `TX_SUBMITTED`, `TX_CONFIRMED`, `TX_FINALIZED`, errors).
 
 ```ts
 const { wallets } = useWallets();
@@ -596,4 +596,4 @@ Inside `processBytecode`, the flow is:
 
 Reference implementation:
 
-<https://github.com/pods-finance/deframe-privy-integration>
+<https://github.com/pods-finance/pods-privy-integration>

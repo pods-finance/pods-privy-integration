@@ -105,10 +105,10 @@ export function useTokenBalances(walletAddress?: string | null) {
       setLoading(true)
       setError(null)
       try {
-        const baseUrl = import.meta.env.VITE_APP_DEFRAME_API_URL
-        const apiKey = import.meta.env.VITE_APP_DEFRAME_API_KEY
+        const baseUrl = import.meta.env.VITE_APP_PODS_API_URL
+        const apiKey = import.meta.env.VITE_APP_PODS_API_KEY
         if (!baseUrl || !apiKey) {
-          throw new Error('Missing VITE_APP_DEFRAME_API_URL or VITE_APP_DEFRAME_API_KEY')
+          throw new Error('Missing VITE_APP_PODS_API_URL or VITE_APP_PODS_API_KEY')
         }
 
         const strategiesRes = await fetch(`${baseUrl}/strategies?limit=100`, {
